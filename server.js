@@ -141,6 +141,13 @@ app.use((req, res) => {
     res.sendFile(path.join(__dirname, 'frontend/dist', 'index.html'));
 });
 
+// Global error handler to ensure CORS headers are present on errors
+app.use((err, req, res, next) => {
+    console.error('Global error:', err);
+    res.header('Access-Control-Allow-Origin', '*');
+    res.status(err.status || 500).json({ error: err.message || 'Internal Server Error' });
+});
+
 app.listen(PORT, () => {
     console.log(`Backend server running on http://localhost:${PORT}`);
 });
