@@ -11,6 +11,11 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Root route for health check
+app.get('/', (req, res) => {
+    res.send('Cinemix Backend is running!');
+});
+
 // Setup storage directories
 const uploadsDir = path.join(__dirname, 'uploads');
 const outputsDir = path.join(__dirname, 'outputs');
@@ -45,6 +50,9 @@ const upload = multer({
 
 // Serve output files statically
 app.use('/outputs', express.static(outputsDir));
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, 'frontend/dist')));
 
 // Upload and Process endpoint
 app.post('/api/process', upload.single('video'), async (req, res) => {
@@ -125,6 +133,11 @@ app.get('/api/download/:filename', (req, res) => {
     } else {
         res.status(404).send('File not found or has expired.');
     }
+});
+
+// Catch-all to serve React app for non-API routes
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'frontend/dist', 'index.html'));
 });
 
 app.listen(PORT, () => {
