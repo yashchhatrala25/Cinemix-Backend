@@ -136,8 +136,8 @@ app.get('/api/download/:filename', (req, res) => {
     }
 });
 
-// Catch-all to serve React app for client-side routing
-app.get('*', (req, res) => {
+// Catch-all to serve React app for client-side routing (compatible with Express 5)
+app.use((req, res) => {
     res.sendFile(path.join(__dirname, 'frontend/dist', 'index.html'));
 });
 
