@@ -8,12 +8,13 @@ const { applyCinematicEffects, getVideoMetadata } = require('./services/videoPro
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 
-// Root route for health check
-app.get('/', (req, res) => {
-    res.send('Cinemix Backend is running!');
+// API health check
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok', message: 'Cinemix Backend is running!' });
 });
 
 // Setup storage directories
@@ -135,7 +136,7 @@ app.get('/api/download/:filename', (req, res) => {
     }
 });
 
-// Catch-all to serve React app for non-API routes
+// Catch-all to serve React app for client-side routing
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'frontend/dist', 'index.html'));
 });
